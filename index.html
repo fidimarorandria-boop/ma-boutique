@@ -1,0 +1,60 @@
+
+<html>
+<head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff1493">
+<style>
+body{background:#fff0f5;font-family:sans-serif;padding:15px}
+h2{text-align:center;color:#ff1493}
+input{width:100%;padding:12px;border-radius:20px;border:2px solid #ff69b4}
+div[data-nom]{background:white;padding:15px;margin:10px 0;border-radius:20px;text-align:center}
+button{background:#ff1493;color:white;border:none;padding:10px 20px;border-radius:20px}
+</style>
+</head>
+<body>
+<h2>Ma Boutique</h2>
+<div id="panier">Panier: 0 - Total: 0 Ar</div>
+<button onclick="commander()">Commander ✅</button>
+<br><br>
+<input oninput="rechercher()" id="recherche" placeholder="Rechercher...">
+
+<div data-nom="sac">
+<h1>👜</h1>
+<h3>Sac a main</h3>
+<p>45000 Ar</p>
+<button onclick="ajouter(45000)">Ajouter 🛒</button>
+</div>
+
+<div data-nom="chaussures">
+<h1>👟</h1>
+<h3>Chaussures</h3>
+<p>85000 Ar</p>
+<button onclick="ajouter(85000)">Ajouter 🛒</button>
+</div>
+<div data-nom="robe">
+<h1>👗</h1>
+<h3>Robe</h3>
+<p>65000 Ar</p>
+<button onclick="ajouter(65000)">Ajouter 🛒</button>
+</div>
+
+<div data-nom="montre">
+<h1>⌚</h1>
+<h3>Montre</h3>
+<p>95000 Ar</p>
+<button onclick="ajouter(95000)">Ajouter 🛒</button>
+</div>
+<div data-nom="lunnetes">
+  <h1>👓  </h1>
+  <p>25000 Ar  </p>
+  <button onclick="ajouter(25000)"> Ajouter</button>
+</div>
+<script>
+let total = 0;
+let nombre = 0;
+function ajouter(prix){total=total+prix;nombre=nombre+1;document.getElementById('panier').innerText='Panier: '+nombre+' - Total: '+total+' Ar';}
+function commander(){alert('Merci! Commande: '+nombre+' produit - Total: '+total+' Ar');total=0;nombre=0;document.getElementById('panier').innerText='Panier: 0 - Total: 0 Ar';}
+function rechercher(){let mot=document.getElementById('recherche').value.toLowerCase();let produits=document.querySelectorAll('[data-nom]');produits.forEach(function(p){if(p.getAttribute('data-nom').includes(mot)){p.style.display='block'}else{p.style.display='none'}})}
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+</body>
+</html>
